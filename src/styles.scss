@@ -1,0 +1,15 @@
+@use '@angular/material' as mat;
+/* You can add global styles to this file, and also import other style files */
+
+// Include the common styles for Angular Material. We will use the prebuilt theme for now.
+@include mat.core();
+
+// Set up a basic typography config (optional at this stage)
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+html, body, app-root {
+  height: 100%;
+}
