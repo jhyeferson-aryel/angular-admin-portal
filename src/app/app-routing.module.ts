@@ -8,6 +8,10 @@ const routes: Routes = [
     component: LayoutComponent,
     children: [
       {
+        path: '',
+        loadChildren: () => import('./features/dashboard/dashboard.module').then(m => m.DashboardModule),
+      },
+      {
         path: 'alunos',
         loadChildren: () => import('./features/alunos/alunos.module').then(m => m.AlunosModule),
       },
@@ -19,8 +23,7 @@ const routes: Routes = [
         path: 'materiais',
         loadChildren: () => import('./features/materiais/materiais.module').then(m => m.MateriaisModule),
       },
-      { path: '', pathMatch: 'full', redirectTo: 'alunos' },
-      { path: '**', redirectTo: 'alunos' },
+      { path: '**', redirectTo: '' },
     ],
   },
 ];

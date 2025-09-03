@@ -1,0 +1,43 @@
+<div class="dashboard-container">
+  <mat-card class="welcome-card">
+    <mat-card-header>
+      <mat-card-title>Bem-vindo ao Portal Admin</mat-card-title>
+      <mat-card-subtitle>Sistema de Gestão Escolar</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <p>Selecione um módulo para começar:</p>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="modules-grid">
+    <mat-card class="module-card" routerLink="/alunos">
+      <mat-card-header>
+        <mat-card-title>Alunos</mat-card-title>
+        <mat-card-subtitle>Gerenciar cadastros de alunos</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-icon class="module-icon">people</mat-icon>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="module-card" routerLink="/cursos">
+      <mat-card-header>
+        <mat-card-title>Cursos</mat-card-title>
+        <mat-card-subtitle>Gerenciar cursos disponíveis</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-icon class="module-icon">school</mat-icon>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="module-card" routerLink="/materiais">
+      <mat-card-header>
+        <mat-card-title>Materiais</mat-card-title>
+        <mat-card-subtitle>Gerenciar matrículas</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-icon class="module-icon">assignment</mat-icon>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

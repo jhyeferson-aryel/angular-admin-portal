@@ -11,6 +11,7 @@ import { LayoutComponent } from './layout/layout.component';
 import { environment } from '../environments/environment';
 import { API_BASE_URL } from './core/tokens/api-base-url.token';
 import { HttpErrorInterceptor } from './core/interceptors/http-error.interceptor';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 
 @NgModule({
   declarations: [
@@ -27,6 +28,7 @@ import { HttpErrorInterceptor } from './core/interceptors/http-error.interceptor
   providers: [
     { provide: API_BASE_URL, useValue: environment.apiBaseUrl },
     { provide: HTTP_INTERCEPTORS, useClass: HttpErrorInterceptor, multi: true },
+    provideAnimationsAsync(),
   ],
   bootstrap: [AppComponent]
 })
