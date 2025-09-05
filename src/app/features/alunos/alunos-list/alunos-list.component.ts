@@ -1,10 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { AlunosService } from '../services/alunos.service';
 import { Aluno } from '../../../shared/models/aluno.model';
+import { MatDialog } from '@angular/material/dialog';
+import { AlunosFormComponent } from '../alunos-form/alunos-form.component';
 
 @Component({
   selector: 'app-alunos-list',
@@ -21,7 +22,7 @@ export class AlunosListComponent implements OnInit {
 
   constructor(
     private alunosService: AlunosService,
-    private router: Router
+    private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -57,7 +58,15 @@ export class AlunosListComponent implements OnInit {
   }
 
   novoAluno(): void {
-    this.router.navigate(['/alunos/novo']);
+    const dialogRef = this.dialog.open(AlunosFormComponent, {
+      width: '600px',
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.loadAlunos();
+      }
+    });
   }
 
   editarAluno(aluno: Aluno): void {
@@ -70,3 +79,4 @@ export class AlunosListComponent implements OnInit {
     console.log('Excluir aluno:', aluno);
   }
 }
+

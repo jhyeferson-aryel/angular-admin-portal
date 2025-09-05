@@ -1,9 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { AlunosService } from '../services/alunos.service';
 import { Aluno } from '../../../shared/models/aluno.model';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-alunos-form',
@@ -17,8 +17,9 @@ export class AlunosFormComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private alunosService: AlunosService,
-    private router: Router,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    public dialogRef: MatDialogRef<AlunosFormComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: Aluno
   ) {}
 
   ngOnInit(): void {
@@ -45,7 +46,7 @@ export class AlunosFormComponent implements OnInit {
             horizontalPosition: 'center',
             verticalPosition: 'top',
           });
-          this.router.navigate(['/alunos']);
+          this.dialogRef.close(novoAluno);
         },
         error: (error) => {
           console.error('Erro ao criar aluno:', error);
@@ -63,7 +64,7 @@ export class AlunosFormComponent implements OnInit {
   }
 
   cancelar(): void {
-    this.router.navigate(['/alunos']);
+    this.dialogRef.close();
   }
 
   private markFormGroupTouched(): void {
@@ -88,3 +89,4 @@ export class AlunosFormComponent implements OnInit {
     return '';
   }
 }
+

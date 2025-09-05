@@ -1,10 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { CursosService } from '../services/cursos.service';
 import { Curso } from '../../../shared/models/curso.model';
+import { MatDialog } from '@angular/material/dialog';
+import { CursosFormComponent } from '../cursos-form/cursos-form.component';
 
 @Component({
   selector: 'app-cursos-list',
@@ -21,7 +22,7 @@ export class CursosListComponent implements OnInit {
 
   constructor(
     private cursosService: CursosService,
-    private router: Router
+    private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -57,7 +58,15 @@ export class CursosListComponent implements OnInit {
   }
 
   novoCurso(): void {
-    this.router.navigate(['/cursos/novo']);
+    const dialogRef = this.dialog.open(CursosFormComponent, {
+      width: '600px',
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.loadCursos();
+      }
+    });
   }
 
   editarCurso(curso: Curso): void {
@@ -70,3 +79,4 @@ export class CursosListComponent implements OnInit {
     console.log('Excluir curso:', curso);
   }
 }
+

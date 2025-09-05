@@ -1,9 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CursosService } from '../services/cursos.service';
 import { Curso } from '../../../shared/models/curso.model';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-cursos-form',
@@ -17,8 +17,9 @@ export class CursosFormComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private cursosService: CursosService,
-    private router: Router,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    public dialogRef: MatDialogRef<CursosFormComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: Curso
   ) {}
 
   ngOnInit(): void {
@@ -45,7 +46,7 @@ export class CursosFormComponent implements OnInit {
             horizontalPosition: 'center',
             verticalPosition: 'top',
           });
-          this.router.navigate(['/cursos']);
+          this.dialogRef.close(novoCurso);
         },
         error: (error) => {
           console.error('Erro ao criar curso:', error);
@@ -63,7 +64,7 @@ export class CursosFormComponent implements OnInit {
   }
 
   cancelar(): void {
-    this.router.navigate(['/cursos']);
+    this.dialogRef.close();
   }
 
   private markFormGroupTouched(): void {
@@ -85,3 +86,4 @@ export class CursosFormComponent implements OnInit {
     return '';
   }
 }
+

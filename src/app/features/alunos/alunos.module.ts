@@ -7,12 +7,12 @@ import { AlunosFormComponent } from './alunos-form/alunos-form.component';
 
 const routes: Routes = [
   { path: '', component: AlunosListComponent },
-  { path: 'novo', component: AlunosFormComponent },
 ];
 
 @NgModule({
   imports: [SharedModule, ReactiveFormsModule, RouterModule.forChild(routes)],
   declarations: [AlunosListComponent, AlunosFormComponent],
+  exports: [AlunosFormComponent]
 })
 export class AlunosModule {}
 

@@ -1,52 +1,46 @@
 <div class="form-container">
-  <mat-card>
-    <mat-card-header>
-      <mat-card-title>Novo Aluno</mat-card-title>
-      <mat-card-subtitle>Preencha os dados do aluno</mat-card-subtitle>
-    </mat-card-header>
-    
-    <mat-card-content>
-      <form [formGroup]="alunoForm" (ngSubmit)="onSubmit()" class="aluno-form">
-        <div class="form-row">
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Nome</mat-label>
-            <input matInput formControlName="nome" placeholder="Digite o nome completo">
-            <mat-error *ngIf="alunoForm.get('nome')?.invalid && alunoForm.get('nome')?.touched">
-              {{ getErrorMessage('nome') }}
-            </mat-error>
-          </mat-form-field>
-        </div>
+  <h1 mat-dialog-title>Novo Aluno</h1>
+  <div mat-dialog-content>
+    <p>Preencha os dados do aluno</p>
+    <form [formGroup]="alunoForm" (ngSubmit)="onSubmit()" class="aluno-form">
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nome</mat-label>
+          <input matInput formControlName="nome" placeholder="Digite o nome completo">
+          <mat-error *ngIf="alunoForm.get('nome')?.invalid && alunoForm.get('nome')?.touched">
+            {{ getErrorMessage('nome') }}
+          </mat-error>
+        </mat-form-field>
+      </div>
 
-        <div class="form-row">
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Email</mat-label>
-            <input matInput formControlName="email" type="email" placeholder="Digite o email">
-            <mat-error *ngIf="alunoForm.get('email')?.invalid && alunoForm.get('email')?.touched">
-              {{ getErrorMessage('email') }}
-            </mat-error>
-          </mat-form-field>
-        </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email" placeholder="Digite o email">
+          <mat-error *ngIf="alunoForm.get('email')?.invalid && alunoForm.get('email')?.touched">
+            {{ getErrorMessage('email') }}
+          </mat-error>
+        </mat-form-field>
+      </div>
 
-        <div class="form-row">
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Telefone</mat-label>
-            <input matInput formControlName="telefone" placeholder="Digite o telefone">
-            <mat-error *ngIf="alunoForm.get('telefone')?.invalid && alunoForm.get('telefone')?.touched">
-              {{ getErrorMessage('telefone') }}
-            </mat-error>
-          </mat-form-field>
-        </div>
-
-        <div class="form-actions">
-          <button type="button" mat-button (click)="cancelar()">
-            Cancelar
-          </button>
-          <button type="submit" mat-raised-button color="primary" [disabled]="alunoForm.invalid || loading">
-            <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
-            <span *ngIf="!loading">Salvar</span>
-          </button>
-        </div>
-      </form>
-    </mat-card-content>
-  </mat-card>
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Telefone</mat-label>
+          <input matInput formControlName="telefone" placeholder="Digite o telefone">
+          <mat-error *ngIf="alunoForm.get('telefone')?.invalid && alunoForm.get('telefone')?.touched">
+            {{ getErrorMessage('telefone') }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </form>
+  </div>
+  <div mat-dialog-actions>
+    <button type="button" mat-button (click)="cancelar()">
+      Cancelar
+    </button>
+    <button type="submit" mat-raised-button color="primary" [disabled]="alunoForm.invalid || loading" (click)="onSubmit()">
+      <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+      <span *ngIf="!loading">Salvar</span>
+    </button>
+  </div>
 </div>

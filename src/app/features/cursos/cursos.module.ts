@@ -7,12 +7,12 @@ import { CursosFormComponent } from './cursos-form/cursos-form.component';
 
 const routes: Routes = [
   { path: '', component: CursosListComponent },
-  { path: 'novo', component: CursosFormComponent },
 ];
 
 @NgModule({
   imports: [SharedModule, ReactiveFormsModule, RouterModule.forChild(routes)],
   declarations: [CursosListComponent, CursosFormComponent],
+  exports: [CursosFormComponent]
 })
 export class CursosModule {}
 
